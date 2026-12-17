@@ -164,10 +164,10 @@ function ttsCmd(c){
 var V={};
 
 V.home=function(){
-  setTitle('Soulful Japa');
+  setTitle('Soulful Japa T');
   var d=D(); var h='';
   h+='<div class="logo"><div class="s">SOULFUL</div><div class="j">JAPA</div></div>';
-  h+='<div class="center muted">Modules &amp; Q&amp;A</div>';
+  h+='<div class="center muted">Soulful Japa T · Modules &amp; Q&amp;A from Telegram</div>';
   h+='<div class="card center" style="padding:10px 12px"><div style="font-size:12px" class="muted">WITH GRATITUDE TO</div><b>His Grace Sri Madhu Pandit Dasa</b>'+
      '<div class="muted" style="font-size:12px;line-height:1.5;margin-top:4px">Chairman and Mentor, Global Hare Krishna Movement<br>President, ISKCON Bangalore<br>Chairman, The Akshaya Patra Foundation<br>Chairman, Vrindavan Chandrodaya Mandir</div></div>';
   h+='<div class="card spl"><img src="prabhupada.jpg" alt="" onerror="this.style.display=\'none\'"><div><div class="muted" style="font-size:12px">ALL GLORIES TO</div><b>His Divine Grace A. C. Bhaktivedanta Swami Śrīla Prabhupāda</b><div class="muted" style="font-size:12px;margin-top:4px">Founder-Ācārya of the International Society for Krishna Consciousness</div></div></div>';
@@ -492,7 +492,7 @@ V.japa=function(){
 V.about=function(){
   setTitle('About');
   view.innerHTML='<div class="logo"><div class="s">SOULFUL</div><div class="j">JAPA</div></div>'+
-    '<div class="card"><p><b>Soulful Japa — Modules &amp; Q&amp;A</b></p><p>The complete content of the Soulful Japa Telegram groups, arranged for reading and search.</p></div>'+
+    '<div class="card"><p><b>Soulful Japa T — Modules &amp; Q&amp;A from Telegram</b></p><p>The complete content of the Soulful Japa Telegram groups, arranged for reading and search.</p></div>'+
     '<div class="card"><p class="muted">WITH GRATITUDE</p><p>Dedicated with gratitude to <b>His Grace Sri Madhu Pandit Dasa</b>, Chairman and Mentor, Global Hare Krishna Movement; President, ISKCON Bangalore; Chairman, The Akshaya Patra Foundation; Chairman, Vrindavan Chandrodaya Mandir; author of Soulful Japa.</p>'+
     '<p>All glories to His Divine Grace A. C. Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness.</p></div>'+
     '<div class="card"><p><b>© ISKCON Bangalore.</b> All rights reserved. Content reproduced from the Soulful Japa groups.</p></div>'+
@@ -554,7 +554,7 @@ document.addEventListener('click',function(e){
   var mi=t.closest('[data-mi]');
   if(mi){var k=mi.dataset.mi; closeMenus();
     if(k==='theme'){theme=theme==='dark'?lastLight:'dark';sv('theme',theme);applyLook();}
-    else if(k==='shareapp'){var msg='Soulful Japa — the complete Soulful Japa modules & Q&A by Sri Madhu Pandit Dasa, fully searchable and offline.'+CREDIT; if(A&&A.shareApk){toast('Preparing app to share…');A.shareApk(msg);} else share('Soulful Japa — the complete Soulful Japa modules & Q&A by Sri Madhu Pandit Dasa, fully searchable and offline.\n\nOpen on any phone: '+location.href.split('#')[0]+'\niPhone: open in Safari → Share → Add to Home Screen.'+CREDIT);}
+    else if(k==='shareapp'){var msg='Soulful Japa T — the complete Soulful Japa modules & Q&A by Sri Madhu Pandit Dasa, fully searchable and offline.'+CREDIT; if(A&&A.shareApk){toast('Preparing app to share…');A.shareApk(msg);} else share('Soulful Japa T — the complete Soulful Japa modules & Q&A by Sri Madhu Pandit Dasa, fully searchable and offline.\n\nOpen on any phone: '+location.href.split('#')[0]+'\niPhone: open in Safari → Share → Add to Home Screen.'+CREDIT);}
     else go({v:k,a:{}});
     return;}
   var jl=t.closest('a.jl');
