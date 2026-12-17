@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soulful Japa</title>
+<meta name="theme-color" content="#6b1f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Soulful Japa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="bar">
+  <button id="btnBack" class="ib" aria-label="Back">&#8592;</button>
+  <div id="title">Soulful Japa</div>
+  <button id="btnSearch" class="ib" aria-label="Search">&#128269;</button>
+  <button id="btnMenu" class="ib" aria-label="Menu">&#8942;</button>
+</header>
+<div id="progress"><div id="progressFill"></div></div>
+<main id="view"></main>
+<div id="menu" class="hidden"></div>
+<div id="sheet" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+<div id="returnPill" class="hidden">&#8617; Back to where I was</div>
+<script src="data-en-modules.js"></script>
+<script src="data-en-qa.js"></script>
+<script src="data-en-toolkit.js"></script>
+<script src="data-kn-modules.js"></script>
+<script src="data-kn-qa.js"></script>
+<script src="data-hi-modules.js"></script>
+<script src="media.js"></script>
+<script>window.SJ_MEDIA_BASE="../";</script>
+<script src="data-extra.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
