@@ -64,7 +64,7 @@ function trBook(){
   var msgs={}, chapters=[];
   E.chapters.forEach(function(c){ var done=c.msgs.filter(function(id){return T[id]!=null;});
     if(!done.length) return;
-    chapters.push({id:c.id,no:c.no,title:c.title,group:c.group,msgs:c.msgs.slice(),tr:1});
+    var TT=((window.SJ_TRT||{})[lang])||{};chapters.push({id:c.id,no:c.no,title:TT[c.no]||c.title,group:c.group,msgs:c.msgs.slice(),tr:1,mw:TT._m});
     c.msgs.forEach(function(id){var o=E.msgs[id]; msgs[id]={d:o.d,p:o.p,f:o.f,h:T[id]!=null?T[id]:o.h,en:o.h,tr:T[id]!=null};});});
   trCache[lang]={chapters:chapters,msgs:msgs,quotes:[],krishna:[],cue:[],bold:[]}; return trCache[lang];
 }
@@ -83,7 +83,7 @@ function chapterFor(mid,b){
   for(var i=0;i<d.ids.length;i++){ if(d.ids[i]>=mid) return {ch:d.msgToCh[d.ids[i]],mid:d.ids[i]}; }
   return null;
 }
-function chLabel(ch){return (ch.no?('Module '+ch.no+' · '):'')+ch.title;}
+function chLabel(ch){return (ch.no?((ch.mw||'Module')+' '+ch.no+' · '):'')+ch.title;}
 
 // ---------- navigation ----------
 var stack=[]; var cur=null;
@@ -297,7 +297,7 @@ var saveT=null;
 V.ch=function(a,o){
   var b=a.b||'m'; if(b==='m'&&needData()) return;
   var d=D(b), ch=d.chById[a.id]; if(!ch){V.modules();return;}
-  setTitle(b==='tk'?ch.title:(ch.no?('Module '+ch.no):ch.title));
+  setTitle(b==='tk'?ch.title:(ch.no?((ch.mw||'Module')+' '+ch.no):ch.title));
   var h='<div class="reader" data-b="'+b+'"><h2 style="text-transform:none;letter-spacing:0;color:var(--gold);font-size:13px">'+esc(ch.group||'')+'</h2>';
   h+='<div style="font-family:SJ Sans,sans-serif;font-size:21px;font-weight:800;margin:0 2px 8px">'+esc(b==='tk'?ch.title:chLabel(ch))+'</div>';
   if(b==='tr') h+='<div class="card" style="font-family:SJ Sans,sans-serif;font-size:13px">🌐 Translated from English — under review. <button class="chip" data-showen="1">'+(ld('showEn',false)?'Hide English':'Show English too')+'</button>'+((lang==='ta'||lang==='te')?' <button class="chip" data-latin="1">'+(ld('latin.'+lang,false)?'Native script':'English letters')+'</button>':'')+'</div>';
