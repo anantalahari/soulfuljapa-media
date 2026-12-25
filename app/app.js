@@ -248,7 +248,7 @@ V.modules=function(){
       '<div class="sub">'+ch.msgs.length+' post'+(ch.msgs.length>1?'s':'')+(p?' · '+p+'% read':'')+'</div>'+(p?'<div class="pbar"><i style="width:'+p+'%"></i></div>':'')+'</div></div>';
   });
   if(bk==='m'&&T){ h+='<h2>Translated from the English modules (under review)</h2>';
-    T.chapters.forEach(function(ch){ h+='<div class="row" data-b="tr" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+'<div class="sub">Translated from English</div></div></div>';}); }
+    T.m.chapters.forEach(function(ch){ h+='<div class="row" data-b="tr" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+'<div class="sub">Translated from English</div></div></div>';}); }
   if(bk==='tr') h='<div class="card muted">These modules are translated from the English originals and are under review. More modules are added regularly. Scripture verses and their translations are kept as published in English.</div>'+h;
   h+='</div>';
   view.innerHTML=h;
