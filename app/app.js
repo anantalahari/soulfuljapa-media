@@ -57,7 +57,18 @@ function copy(text){
 function openExternal(u){if(A&&A.openUrl)A.openUrl(u);else window.open(u,'_blank');}
 
 // ---------- data ----------
-function mod(b){return b==='tk'?(lang==='en'?window.SJ_EN_TOOLKIT:null):(SRC[lang]&&SRC[lang].modules);}
+var trCache={};
+function trBook(){
+  var T=(window.SJ_TR||{})[lang], E=window.SJ_EN_MODULES; if(!T||!E) return null;
+  if(trCache[lang]) return trCache[lang];
+  var msgs={}, chapters=[];
+  E.chapters.forEach(function(c){ var done=c.msgs.filter(function(id){return T[id]!=null;});
+    if(!done.length) return;
+    chapters.push({id:c.id,no:c.no,title:c.title,group:c.group,msgs:c.msgs.slice(),tr:1});
+    c.msgs.forEach(function(id){var o=E.msgs[id]; msgs[id]={d:o.d,p:o.p,f:o.f,h:T[id]!=null?T[id]:o.h,en:o.h,tr:T[id]!=null};});});
+  trCache[lang]={chapters:chapters,msgs:msgs,quotes:[],krishna:[],cue:[],bold:[]}; return trCache[lang];
+}
+function mod(b){return b==='tk'?(lang==='en'?window.SJ_EN_TOOLKIT:null):b==='tr'?trBook():(SRC[lang]&&SRC[lang].modules);}
 var cache={};
 function D(b){
   b=b||'m'; var m=mod(b); if(!m) return null; var key=lang+b;
@@ -103,9 +114,25 @@ function render(r,o){
 }
 
 
+// ---------- Tamil / Telugu in English letters ----------
+var LAT=(function(){
+  var V={'அ':'a','ஆ':'ā','இ':'i','ஈ':'ī','உ':'u','ஊ':'ū','எ':'e','ஏ':'ē','ஐ':'ai','ஒ':'o','ஓ':'ō','ஔ':'au',
+   'అ':'a','ఆ':'ā','ఇ':'i','ఈ':'ī','ఉ':'u','ఊ':'ū','ఋ':'ṛ','ఎ':'e','ఏ':'ē','ఐ':'ai','ఒ':'o','ఓ':'ō','ఔ':'au'};
+  var C={'க':'k','ங':'ṅ','ச':'c','ஞ':'ñ','ட':'ṭ','ண':'ṇ','த':'t','ந':'n','ப':'p','ம':'m','ய':'y','ர':'r','ல':'l','வ':'v','ழ':'ḻ','ள':'ḷ','ற':'ṟ','ன':'ṉ','ஜ':'j','ஷ':'ṣ','ஸ':'s','ஹ':'h','ஶ':'ś',
+   'క':'k','ఖ':'kh','గ':'g','ఘ':'gh','ఙ':'ṅ','చ':'c','ఛ':'ch','జ':'j','ఝ':'jh','ఞ':'ñ','ట':'ṭ','ఠ':'ṭh','డ':'ḍ','ఢ':'ḍh','ణ':'ṇ','త':'t','థ':'th','ద':'d','ధ':'dh','న':'n','ప':'p','ఫ':'ph','బ':'b','భ':'bh','మ':'m','య':'y','ర':'r','ఱ':'ṟ','ల':'l','ళ':'ḷ','వ':'v','శ':'ś','ష':'ṣ','స':'s','హ':'h'};
+  var M={'ா':'ā','ி':'i','ீ':'ī','ு':'u','ூ':'ū','ெ':'e','ே':'ē','ை':'ai','ொ':'o','ோ':'ō','ௌ':'au',
+   'ా':'ā','ి':'i','ీ':'ī','ు':'u','ూ':'ū','ృ':'ṛ','ె':'e','ే':'ē','ై':'ai','ొ':'o','ో':'ō','ౌ':'au'};
+  var VIR={'்':1,'్':1}, OTHER={'ஃ':'ḵ','ం':'ṁ','ః':'ḥ','ఁ':'m̐'};
+  return function(t){var o='';for(var i=0;i<t.length;i++){var ch=t[i];
+    if(C[ch]){var nx=t[i+1]; if(VIR[nx]){o+=C[ch];i++;} else if(M[nx]){o+=C[ch]+M[nx];i++;} else o+=C[ch]+'a';}
+    else if(V[ch]) o+=V[ch]; else if(OTHER[ch]) o+=OTHER[ch]; else if(M[ch]||VIR[ch]){} else o+=ch;}
+    return o;};
+})();
+function latinize(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode()))n.nodeValue=LAT(n.nodeValue);}
+
 // ---------- read aloud ----------
 var TT={on:false,q:[],i:0,rate:ld('ttsRate',1),uid:0};
-function ttsLang(){return lang==='kn'?'kn-IN':lang==='hi'?'hi-IN':'en-IN';}
+function ttsLang(){return {kn:'kn-IN',hi:'hi-IN',ta:'ta-IN',te:'te-IN'}[lang]||'en-IN';}
 function chunks(t){
   var out=[]; t.replace(/\s+\n/g,'\n').split(/\n+/).forEach(function(p){p=p.trim(); if(!p) return;
     while(p.length>900){var cut=p.lastIndexOf('. ',900); if(cut<200) cut=p.lastIndexOf(' ',900); if(cut<1) cut=900; out.push(p.slice(0,cut+1)); p=p.slice(cut+1).trim();}
@@ -187,7 +214,7 @@ V.home=function(){
       '<div class="qa"><button class="chip" data-open="'+q.m+'">Read in context</button><button class="chip" data-share="'+encodeURIComponent(q.t)+'">Share</button></div></div>';
   }
   h+='<h2>Read</h2><div class="tiles">';
-  var tiles=[['modules','📖','Modules',d?d.m.chapters.length+' chapters':'Coming soon'],
+  var trb=D('tr'); var tiles=[['modules','📖','Modules',d?d.m.chapters.length+' chapters'+(trb?' + '+trb.m.chapters.length+' translated':''):trb?trb.m.chapters.length+' translated from English':'Coming soon'],
     ['qa','❓','Q & A',SRC[lang].qa?SRC[lang].qa.items.filter(function(i){return i.qn;}).length+' questions answered':'Awaiting export'],
     ['golden','🌟','Golden Commandments','Golden Quotes of Śrīla Prabhupāda'],
     ['diamond','💎','Diamond Commandments','Diamond Quotes of Śrīla Prabhupāda'],
@@ -209,16 +236,20 @@ function needData(){
 }
 
 V.modules=function(){
-  setTitle('Modules'); if(needData()) return;
-  var d=D(), read=ld('read.'+lang,{}), h='', g=null;
+  setTitle('Modules'); var T=D('tr');
+  if(!D()&&!T){needData();return;}
+  var d=D()||T, read=ld('read.'+lang,{}), h='', g=null, bk=D()?'m':'tr';
   h+='<div class="search"><input id="flt" placeholder="Filter modules by number or title"></div>';
   h+='<div id="mlist">';
   d.m.chapters.forEach(function(ch){
     if(ch.group!==g){g=ch.group;h+='<h2>'+esc(g||'')+'</h2>';}
     var p=read[ch.id]||0;
-    h+='<div class="row" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+
+    h+='<div class="row" data-b="'+bk+'" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+
       '<div class="sub">'+ch.msgs.length+' post'+(ch.msgs.length>1?'s':'')+(p?' · '+p+'% read':'')+'</div>'+(p?'<div class="pbar"><i style="width:'+p+'%"></i></div>':'')+'</div></div>';
   });
+  if(bk==='m'&&T){ h+='<h2>Translated from the English modules (under review)</h2>';
+    T.chapters.forEach(function(ch){ h+='<div class="row" data-b="tr" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+'<div class="sub">Translated from English</div></div></div>';}); }
+  if(bk==='tr') h='<div class="card muted">These modules are translated from the English originals and are under review. More modules are added regularly. Scripture verses and their translations are kept as published in English.</div>'+h;
   h+='</div>';
   view.innerHTML=h;
   $('#flt').addEventListener('input',function(){var q=fold(this.value.trim());
@@ -269,7 +300,8 @@ V.ch=function(a,o){
   setTitle(b==='tk'?ch.title:(ch.no?('Module '+ch.no):ch.title));
   var h='<div class="reader" data-b="'+b+'"><h2 style="text-transform:none;letter-spacing:0;color:var(--gold);font-size:13px">'+esc(ch.group||'')+'</h2>';
   h+='<div style="font-family:SJ Sans,sans-serif;font-size:21px;font-weight:800;margin:0 2px 8px">'+esc(b==='tk'?ch.title:chLabel(ch))+'</div>';
-  ch.msgs.forEach(function(id){h+=msgHTML(id,d.m.msgs[id],a.term,b==='tk'?'tk':'');});
+  if(b==='tr') h+='<div class="card" style="font-family:SJ Sans,sans-serif;font-size:13px">🌐 Translated from English — under review. <button class="chip" data-showen="1">'+(ld('showEn',false)?'Hide English':'Show English too')+'</button>'+((lang==='ta'||lang==='te')?' <button class="chip" data-latin="1">'+(ld('latin.'+lang,false)?'Native script':'English letters')+'</button>':'')+'</div>';
+  ch.msgs.forEach(function(id){var mm=d.m.msgs[id]; h+=msgHTML(id,mm,a.term,b==='tk'?'tk':b==='tr'?'tr':''); if(b==='tr'&&mm.tr&&ld('showEn',false)) h+='<div class="msg" style="opacity:.7;font-size:.9em"><div class="meta"><span>English original</span></div><div class="txt">'+mm.en+'</div></div>';});
   h+='</div><div class="navbtns">';
   var pv=d.m.chapters[ch.i-1], nx=d.m.chapters[ch.i+1];
   h+=(pv?'<button class="btn" data-b="'+b+'" data-ch="'+pv.id+'">← '+esc(pv.no||'Previous')+'</button>':'');
@@ -277,6 +309,7 @@ V.ch=function(a,o){
   h+=(nx?'<button class="btn pri" data-b="'+b+'" data-ch="'+nx.id+'">'+esc(nx.no||'Next')+' →</button>':'');
   h+='</div>';
   view.innerHTML=h;
+  if(b==='tr'&&(lang==='ta'||lang==='te')&&ld('latin.'+lang,false)) view.querySelectorAll('.msg .txt').forEach(latinize);
   if(a.mid && o.restore==null){
     var el=document.getElementById('m'+a.mid);
     if(el) requestAnimationFrame(function(){el.scrollIntoView({block:'start'});window.scrollBy(0,-62);el.classList.add('flash');});
@@ -325,6 +358,7 @@ function searchIndex(){
   if(d) Object.keys(d.m.msgs).forEach(function(id){var t=plain(d.m.msgs[id].h||''); var f=(d.m.msgs[id].f||[]).join(' '); arr.push({k:'modules',id:+id,t:t+' '+f,f:fold(t+' '+f)});});
   if(d){d.m.quotes.forEach(function(q,i){var t=q.kind+' Quote '+q.n+'\n'+q.t;arr.push({k:'quotes',id:q.m,qi:i,t:t,f:fold(t)});});
     d.m.krishna.forEach(function(q,i){arr.push({k:'krishna',id:q.m,t:q.ref+'\n'+q.t,f:fold(q.ref+' '+q.t)});});}
+  var tr=D('tr'); if(tr) Object.keys(tr.m.msgs).forEach(function(id){var mm=tr.m.msgs[id]; if(!mm.tr) return; var t=plain(mm.h||''); arr.push({k:'modules',b:'tr',id:+id,t:t,f:fold(t)});});
   var tk=D('tk'); if(tk) Object.keys(tk.m.msgs).forEach(function(id){var t=plain(tk.m.msgs[id].h||''); if(t.trim()) arr.push({k:'cue',b:'tk',id:+id,t:t,f:fold(t)});});
   var qa=QA(); if(qa) qa.items.forEach(function(it){var t=plain(it.h||''); arr.push({k:'qa',id:it.id,qa:1,qn:it.qn,t:t,f:fold((it.qn?'question '+it.qn+' ':'')+t)});});
   sIndex[lang]=arr; return arr;
@@ -341,7 +375,7 @@ function runSearch(a){
   res.slice(0,300).forEach(function(it){
     var ch=it.qa?null:chapterFor(it.id,it.b), fm=foldMap(it.t), i=fm.s.indexOf(terms[0]), st=Math.max(0,(fm.map[i]||0)-90);
     var snip=(st?'…':'')+it.t.slice(st,st+260)+'…';
-    var where=it.b==='tk'?('Tool-Kit · '+(ch?ch.ch.title:'')):it.qa?('Q&A'+(it.qn?' · Question '+it.qn:'')):it.k==='quotes'?'Golden & Diamond':it.k==='krishna'?'What Kṛṣṇa says':(ch?chLabel(ch.ch):'');
+    var where=it.b==='tr'?('Translated · '+(ch?chLabel(ch.ch):'')):it.b==='tk'?('Tool-Kit · '+(ch?ch.ch.title:'')):it.qa?('Q&A'+(it.qn?' · Question '+it.qn:'')):it.k==='quotes'?'Golden & Diamond':it.k==='krishna'?'What Kṛṣṇa says':(ch?chLabel(ch.ch):'');
     h+='<div class="res" '+(it.b?'data-b="'+it.b+'" ':'')+(it.qa?'data-qi':'data-open')+'="'+it.id+'"><div class="w">'+esc(where)+'</div><div class="s">'+markHTML(esc(snip).replace(/\n/g,' '),terms)+'</div></div>';
   });
   if(res.length>300) h+='<p class="muted center">Showing first 300. Add more words to narrow down.</p>';
@@ -523,7 +557,7 @@ $('#btnRead').onclick=function(){ if(TT.on) ttsStop(); else ttsStart(); };
 $('#returnPill').onclick=function(){back();};
 
 function sheet(id,ns){
-  ns=ns||''; var m=ns==='qa'?QA().byId[id]:ns==='tk'?D('tk').m.msgs[id]:D().m.msgs[id], bm=ld('bm.'+lang+ns,[]), hl=ld('hl.'+lang+ns,[]), notes=ld('notes.'+lang+ns,{});
+  ns=ns||''; var m=ns==='qa'?QA().byId[id]:ns==='tk'?D('tk').m.msgs[id]:ns==='tr'?D('tr').m.msgs[id]:D().m.msgs[id], bm=ld('bm.'+lang+ns,[]), hl=ld('hl.'+lang+ns,[]), notes=ld('notes.'+lang+ns,{});
   var s=$('#sheet');
   s.innerHTML='<div class="in"><div class="hd">'+esc(m.d||'')+'</div>'+
     '<button data-act="bm">'+(bm.indexOf(+id)>=0?'🔖  Remove bookmark':'🔖  Bookmark')+'</button>'+
@@ -536,7 +570,7 @@ function sheet(id,ns){
   s.classList.remove('hidden');
   s.onclick=function(e){
     var b=e.target.closest('button'); if(!b&&e.target!==s) return; var act=b?b.dataset.act:'close';
-    var txt=plain(m.h||'').trim(); var ch=ns==='qa'?null:chapterFor(id,ns==='tk'?'tk':'m'); if(ns==='qa'&&m.qn) txt='Soulful Japa Q&A · Question '+m.qn+'\n\n'+txt;
+    var txt=plain(m.h||'').trim(); var ch=ns==='qa'?null:chapterFor(id,ns==='tk'?'tk':ns==='tr'?'tr':'m'); if(ns==='qa'&&m.qn) txt='Soulful Japa Q&A · Question '+m.qn+'\n\n'+txt;
     if(act==='bm'||act==='hl'){var k=act+'.'+lang+ns, arr=ld(k,[]), i=arr.indexOf(+id); if(i>=0)arr.splice(i,1);else arr.push(+id); sv(k,arr); toast(i>=0?'Removed':(act==='bm'?'Bookmarked':'Highlighted'));}
     if(act==='note'){var n=prompt('Note for this post',notes[id]||''); if(n!==null){if(n.trim())notes[id]=n.trim();else delete notes[id]; sv('notes.'+lang+ns,notes);}}
     if(act==='read'){ s.classList.add('hidden'); ttsStart(document.getElementById('m'+id)); return; }
@@ -575,6 +609,8 @@ document.addEventListener('click',function(e){
   var ql=t.closest('a.ql'); if(ql){e.preventDefault(); if(QA()&&QA().byId[ql.dataset.q]) go({v:'qitem',a:{id:+ql.dataset.q}}); return;}
   if((el=t.closest('[data-share]'))){share(decodeURIComponent(el.dataset.share)+CREDIT);return;}
   if((el=t.closest('[data-copy]'))){copy(decodeURIComponent(el.dataset.copy));return;}
+  if((el=t.closest('[data-showen]'))){sv('showEn',!ld('showEn',false));render(cur,{keepScroll:true});return;}
+  if((el=t.closest('[data-latin]'))){sv('latin.'+lang,!ld('latin.'+lang,false));render(cur,{keepScroll:true});return;}
   if((el=t.closest('[data-tts]'))){ttsCmd(el.dataset.tts);return;}
   if((el=t.closest('[data-mdl]'))){var e2=MM[el.dataset.mdl]; var base=window.SJ_MEDIA_BASE;
     if(!A||!A.download){toast('Downloads work in the Android app');return;}
