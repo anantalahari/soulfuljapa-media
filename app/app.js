@@ -64,7 +64,7 @@ function trBook(){
   var msgs={}, chapters=[];
   E.chapters.forEach(function(c){ var done=c.msgs.filter(function(id){return T[id]!=null;});
     if(!done.length) return;
-    var TT=((window.SJ_TRT||{})[lang])||{};chapters.push({id:c.id,no:c.no,title:TT[c.no]||c.title,group:(TT._g&&TT._g[c.group])||c.group,msgs:c.msgs.slice(),tr:1,mw:TT._m});
+    var TT=((window.SJ_TRT||{})[lang])||{};chapters.push({id:c.id,no:c.no,title:(c.no?TT[c.no]:TT['t:'+c.title])||c.title,group:(TT._g&&TT._g[c.group])||c.group,msgs:c.msgs.slice(),tr:1,mw:TT._m});
     c.msgs.forEach(function(id){var o=E.msgs[id]; msgs[id]={d:o.d,p:o.p,f:o.f,h:T[id]!=null?T[id]:o.h,en:o.h,tr:T[id]!=null};});});
   trCache[lang]={chapters:chapters,msgs:msgs,quotes:[],krishna:[],cue:[],bold:[]}; return trCache[lang];
 }
