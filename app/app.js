@@ -218,7 +218,7 @@ V.home=function(){
   }
   h+='<h2>'+U('Read')+'</h2><div class="tiles">';
   var trb=D('tr'); var tiles=[['modules','📖','Modules',d?d.m.chapters.length+' '+U('chapters')+(trb?' + '+trb.m.chapters.length+' '+U('translated'):''):trb?trb.m.chapters.length+' '+U('translated from English'):U('Coming soon')],
-    ['qa','❓','Q & A',SRC[lang].qa?SRC[lang].qa.items.filter(function(i){return i.qn;}).length+' '+U('questions answered'):U('Awaiting export')],
+    ['qa','❓','Q & A',QA()?QA().items.filter(function(i){return i.qn;}).length+' '+U('questions answered'):U('Awaiting export')],
     ['golden','🌟','Golden Commandments','Golden Quotes of Śrīla Prabhupāda'],
     ['diamond','💎','Diamond Commandments','Diamond Quotes of Śrīla Prabhupāda'],
     ['cue','🧰','Tool-Kit &amp; Cue Cards','Soulful Japa! Tool-Kit · 16 malas'],
@@ -433,7 +433,17 @@ V.cue=function(){
   if(d&&d.m.cue.length){ h+='<h2>16-week practice plan (Modules group)</h2><div class="reader">'; d.m.cue.forEach(function(id){h+=msgHTML(id,d.m.msgs[id]);}); h+='</div>'; }
   view.innerHTML=h||'<div class="card center muted">Cue cards will appear here once added.</div>';
 };
-function QA(){var q=SRC[lang].qa; if(!q) return null; if(!q.byId){q.byId={};q.items.forEach(function(it,i){it.i=i;q.byId[it.id]=it;});} return q;}
+var qaCache={};
+function QA(){
+  if(qaCache[lang]) return qaCache[lang];
+  var n=SRC[lang].qa, T=(window.SJ_TRQA||{})[lang], E=window.SJ_EN_QA, items=n?n.items.slice():[];
+  if(lang!=='en'&&T&&E) E.items.forEach(function(it){ if(T[it.id]==null) return;
+    var tt=plain(T[it.id]).replace(/\s+/g,' ').trim();
+    items.push({id:1000000+it.id,d:it.d,topic:it.topic,qn:it.qn,title:tt.slice(0,140),h:T[it.id],en:it.h,tr:1}); });
+  if(!items.length) return null;
+  var q={items:items,byId:{}}; items.forEach(function(it,i){it.i=i;q.byId[it.id]=it;});
+  return qaCache[lang]=q;
+}
 function qaKind(it){return it.topic==='Announcement'||it.topic==='Feedback'?it.topic:'Questions';}
 V.qa=function(a){
   setTitle('Q & A');
@@ -451,10 +461,15 @@ V.qa=function(a){
 V.qitem=function(a){
   var qa=QA(), it=qa.byId[a.id]; if(!it){V.qa({});return;}
   setTitle(it.qn?'Question '+it.qn:'Q & A');
-  var h='<div class="reader">'+msgHTML(it.id,it,a.term,'qa')+'</div><div class="navbtns">';
+  var h='<div class="reader">';
+  if(it.tr) h+='<div class="card" style="font-family:SJ Sans,sans-serif;font-size:13px">🌐 '+U('Translated from English — under review.')+' <button class="chip" data-showen="1">'+(ld('showEn',false)?U('Hide English'):U('Show English too'))+'</button>'+((lang==='ta'||lang==='te')?' <button class="chip" data-latin="1">'+(ld('latin.'+lang,false)?U('Native script'):U('English letters'))+'</button>':'')+'</div>';
+  h+=msgHTML(it.id,it,a.term,'qa');
+  if(it.tr&&ld('showEn',false)) h+='<div class="msg" style="opacity:.7;font-size:.9em"><div class="meta"><span>English original</span></div><div class="txt">'+it.en+'</div></div>';
+  h+='</div><div class="navbtns">';
   var pv=qa.items[it.i-1], nx=qa.items[it.i+1];
   h+=(pv?'<button class="btn" data-qi="'+pv.id+'">← Previous</button>':'')+'<button class="btn" data-go="qa">List</button>'+(nx?'<button class="btn pri" data-qi="'+nx.id+'">Next →</button>':'');
   view.innerHTML=h+'</div>';
+  if(it.tr&&(lang==='ta'||lang==='te')&&ld('latin.'+lang,false)) view.querySelectorAll('.msg .txt').forEach(latinize);
 };
 V.bookmarks=function(){
   setTitle('Bookmarks'); if(needData()) return;
