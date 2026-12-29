@@ -100,7 +100,9 @@ function back(){
 }
 window.SJ={back:back};
 
-function setTitle(t){$('#title').textContent=t;}
+var UI={"hi": {"Light mode": "लाइट मोड", "Dark mode": "डार्क मोड", "Text size & theme": "अक्षर आकार और थीम", "Search": "खोजें", "Module index": "मॉड्यूल सूची", "Bookmarks & notes": "बुकमार्क और नोट्स", "Statistics": "आँकड़े", "Share app": "ऐप साझा करें", "About & credits": "परिचय और आभार", "Modules": "मॉड्यूल", "Q & A": "प्रश्नोत्तर", "Golden Commandments": "स्वर्णिम आज्ञाएँ", "Diamond Commandments": "हीरक आज्ञाएँ", "Tool-Kit & Cue Cards": "टूल-किट और क्यू कार्ड", "What Kṛṣṇa Says": "कृष्ण क्या कहते हैं", "Quotes": "उद्धरण", "Japa Counter": "जप काउंटर", "Bookmarks": "बुकमार्क", "Golden Quotes of Śrīla Prabhupāda": "श्रील प्रभुपाद के स्वर्णिम उद्धरण", "Diamond Quotes of Śrīla Prabhupāda": "श्रील प्रभुपाद के हीरक उद्धरण", "Soulful Japa! Tool-Kit · 16 malas": "सोलफुल जप! टूल-किट · 16 मालाएँ", "Bhagavad-gītā As It Is": "भगवद्गीता यथारूप", "Highlighted passages": "चिह्नित अंश", "The numbers": "संख्याएँ", "16 rounds": "16 मालाएँ", "Highlights & notes": "हाइलाइट और नोट्स", "Read": "पढ़ें", "CONTINUE READING": "पढ़ना जारी रखें", "THOUGHT OF THE DAY": "आज का विचार", "Read in context": "संदर्भ में पढ़ें", "Share": "साझा करें", "About": "परिचय", "Reading settings": "पढ़ने की सेटिंग", "Coming soon": "जल्द आ रहा है", "Awaiting export": "निर्यात की प्रतीक्षा", "Translated from English — under review.": "अंग्रेज़ी से अनूदित — समीक्षाधीन।", "Show English too": "अंग्रेज़ी भी दिखाएँ", "Hide English": "अंग्रेज़ी छिपाएँ", "Native script": "मूल लिपि", "English letters": "अंग्रेज़ी अक्षर", "Translated from the English modules (under review)": "अंग्रेज़ी मॉड्यूलों से अनूदित (समीक्षाधीन)", "chapters": "अध्याय", "translated": "अनूदित", "questions answered": "प्रश्नों के उत्तर", "translated from English": "अंग्रेज़ी से अनूदित"}, "kn": {"Light mode": "ಲೈಟ್ ಮೋಡ್", "Dark mode": "ಡಾರ್ಕ್ ಮೋಡ್", "Text size & theme": "ಅಕ್ಷರ ಗಾತ್ರ ಮತ್ತು ಥೀಮ್", "Search": "ಹುಡುಕಿ", "Module index": "ಮಾಡ್ಯೂಲ್ ಸೂಚಿ", "Bookmarks & notes": "ಬುಕ್‌ಮಾರ್ಕ್ ಮತ್ತು ಟಿಪ್ಪಣಿಗಳು", "Statistics": "ಅಂಕಿಅಂಶಗಳು", "Share app": "ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ", "About & credits": "ಪರಿಚಯ ಮತ್ತು ಕೃತಜ್ಞತೆ", "Modules": "ಮಾಡ್ಯೂಲ್‌ಗಳು", "Q & A": "ಪ್ರಶ್ನೋತ್ತರ", "Golden Commandments": "ಸುವರ್ಣ ಆಜ್ಞೆಗಳು", "Diamond Commandments": "ವಜ್ರ ಆಜ್ಞೆಗಳು", "Tool-Kit & Cue Cards": "ಟೂಲ್-ಕಿಟ್ ಮತ್ತು ಕ್ಯೂ ಕಾರ್ಡ್‌ಗಳು", "What Kṛṣṇa Says": "ಕೃಷ್ಣ ಏನು ಹೇಳುತ್ತಾನೆ", "Quotes": "ಉಲ್ಲೇಖಗಳು", "Japa Counter": "ಜಪ ಎಣಿಕೆ", "Bookmarks": "ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು", "Golden Quotes of Śrīla Prabhupāda": "ಶ್ರೀಲ ಪ್ರಭುಪಾದರ ಸುವರ್ಣ ಉಲ್ಲೇಖಗಳು", "Diamond Quotes of Śrīla Prabhupāda": "ಶ್ರೀಲ ಪ್ರಭುಪಾದರ ವಜ್ರ ಉಲ್ಲೇಖಗಳು", "Soulful Japa! Tool-Kit · 16 malas": "ಸೋಲ್‌ಫುಲ್ ಜಪ! ಟೂಲ್-ಕಿಟ್ · 16 ಮಾಲೆಗಳು", "Bhagavad-gītā As It Is": "ಭಗವದ್ಗೀತಾ ಯಥಾರೂಪ", "Highlighted passages": "ಗುರುತಿಸಿದ ಭಾಗಗಳು", "The numbers": "ಸಂಖ್ಯೆಗಳು", "16 rounds": "16 ಸುತ್ತುಗಳು", "Highlights & notes": "ಹೈಲೈಟ್ ಮತ್ತು ಟಿಪ್ಪಣಿಗಳು", "Read": "ಓದಿ", "CONTINUE READING": "ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ", "THOUGHT OF THE DAY": "ಇಂದಿನ ಚಿಂತನೆ", "Read in context": "ಸಂದರ್ಭದಲ್ಲಿ ಓದಿ", "Share": "ಹಂಚಿಕೊಳ್ಳಿ", "About": "ಪರಿಚಯ", "Reading settings": "ಓದುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳು", "Coming soon": "ಶೀಘ್ರದಲ್ಲೇ", "Awaiting export": "ರಫ್ತಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ", "Translated from English — under review.": "ಇಂಗ್ಲಿಷ್‌ನಿಂದ ಅನುವಾದಿಸಲಾಗಿದೆ — ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ.", "Show English too": "ಇಂಗ್ಲಿಷ್ ಕೂಡ ತೋರಿಸಿ", "Hide English": "ಇಂಗ್ಲಿಷ್ ಮರೆಮಾಡಿ", "Native script": "ಮೂಲ ಲಿಪಿ", "English letters": "ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು", "Translated from the English modules (under review)": "ಇಂಗ್ಲಿಷ್ ಮಾಡ್ಯೂಲ್‌ಗಳಿಂದ ಅನುವಾದಿತ (ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ)", "chapters": "ಅಧ್ಯಾಯಗಳು", "translated": "ಅನುವಾದಿತ", "questions answered": "ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ", "translated from English": "ಇಂಗ್ಲಿಷ್‌ನಿಂದ ಅನುವಾದಿತ"}, "ta": {"Light mode": "லைட் மோட்", "Dark mode": "டார்க் மோட்", "Text size & theme": "எழுத்து அளவு & தீம்", "Search": "தேடு", "Module index": "தொகுதி அட்டவணை", "Bookmarks & notes": "புத்தகக்குறிகள் & குறிப்புகள்", "Statistics": "புள்ளிவிவரங்கள்", "Share app": "செயலியைப் பகிர்", "About & credits": "அறிமுகம் & நன்றி", "Modules": "தொகுதிகள்", "Q & A": "கேள்வி-பதில்", "Golden Commandments": "பொன் கட்டளைகள்", "Diamond Commandments": "வைரக் கட்டளைகள்", "Tool-Kit & Cue Cards": "டூல்-கிட் & க்யூ கார்டுகள்", "What Kṛṣṇa Says": "கிருஷ்ணர் என்ன சொல்கிறார்", "Quotes": "மேற்கோள்கள்", "Japa Counter": "ஜப எண்ணி", "Bookmarks": "புத்தகக்குறிகள்", "Golden Quotes of Śrīla Prabhupāda": "ஸ்ரீல பிரபுபாதரின் பொன் மேற்கோள்கள்", "Diamond Quotes of Śrīla Prabhupāda": "ஸ்ரீல பிரபுபாதரின் வைர மேற்கோள்கள்", "Soulful Japa! Tool-Kit · 16 malas": "சோல்ஃபுல் ஜபம்! டூல்-கிட் · 16 மாலைகள்", "Bhagavad-gītā As It Is": "பகவத் கீதை உண்மையுருவில்", "Highlighted passages": "குறிக்கப்பட்ட பகுதிகள்", "The numbers": "எண்கள்", "16 rounds": "16 சுற்றுகள்", "Highlights & notes": "குறிப்புகள் & ஹைலைட்", "Read": "படி", "CONTINUE READING": "தொடர்ந்து படி", "THOUGHT OF THE DAY": "இன்றைய சிந்தனை", "Read in context": "சூழலில் படி", "Share": "பகிர்", "About": "அறிமுகம்", "Reading settings": "படிப்பு அமைப்புகள்", "Coming soon": "விரைவில்", "Awaiting export": "ஏற்றுமதிக்குக் காத்திருக்கிறது", "Translated from English — under review.": "ஆங்கிலத்திலிருந்து மொழிபெயர்க்கப்பட்டது — பரிசீலனையில்.", "Show English too": "ஆங்கிலமும் காட்டு", "Hide English": "ஆங்கிலத்தை மறை", "Native script": "தாய் எழுத்து", "English letters": "ஆங்கில எழுத்துகள்", "Translated from the English modules (under review)": "ஆங்கிலத் தொகுதிகளிலிருந்து மொழிபெயர்ப்பு (பரிசீலனையில்)", "chapters": "அத்தியாயங்கள்", "translated": "மொழிபெயர்க்கப்பட்டவை", "questions answered": "கேள்விகளுக்குப் பதில்", "translated from English": "ஆங்கிலத்திலிருந்து மொழிபெயர்க்கப்பட்டவை"}, "te": {"Light mode": "లైట్ మోడ్", "Dark mode": "డార్క్ మోడ్", "Text size & theme": "అక్షర పరిమాణం & థీమ్", "Search": "వెతకండి", "Module index": "మాడ్యూల్ సూచిక", "Bookmarks & notes": "బుక్‌మార్క్‌లు & గమనికలు", "Statistics": "గణాంకాలు", "Share app": "యాప్ పంచుకోండి", "About & credits": "పరిచయం & కృతజ్ఞతలు", "Modules": "మాడ్యూళ్లు", "Q & A": "ప్రశ్నోత్తరాలు", "Golden Commandments": "బంగారు ఆజ్ఞలు", "Diamond Commandments": "వజ్ర ఆజ్ఞలు", "Tool-Kit & Cue Cards": "టూల్-కిట్ & క్యూ కార్డులు", "What Kṛṣṇa Says": "కృష్ణుడు ఏమి చెబుతాడు", "Quotes": "ఉల్లేఖనాలు", "Japa Counter": "జప కౌంటర్", "Bookmarks": "బుక్‌మార్క్‌లు", "Golden Quotes of Śrīla Prabhupāda": "శ్రీల ప్రభుపాదుల బంగారు ఉల్లేఖనాలు", "Diamond Quotes of Śrīla Prabhupāda": "శ్రీల ప్రభుపాదుల వజ్ర ఉల్లేఖనాలు", "Soulful Japa! Tool-Kit · 16 malas": "సోల్‌ఫుల్ జపం! టూల్-కిట్ · 16 మాలలు", "Bhagavad-gītā As It Is": "భగవద్గీత యథాతథం", "Highlighted passages": "గుర్తించిన భాగాలు", "The numbers": "సంఖ్యలు", "16 rounds": "16 మాలలు", "Highlights & notes": "హైలైట్‌లు & గమనికలు", "Read": "చదవండి", "CONTINUE READING": "చదవడం కొనసాగించండి", "THOUGHT OF THE DAY": "నేటి ఆలోచన", "Read in context": "సందర్భంలో చదవండి", "Share": "పంచుకోండి", "About": "పరిచయం", "Reading settings": "చదివే సెట్టింగ్‌లు", "Coming soon": "త్వరలో", "Awaiting export": "ఎగుమతి కోసం వేచి ఉంది", "Translated from English — under review.": "ఆంగ్లం నుండి అనువదించబడింది — సమీక్షలో ఉంది.", "Show English too": "ఆంగ్లం కూడా చూపించు", "Hide English": "ఆంగ్లం దాచు", "Native script": "స్థానిక లిపి", "English letters": "ఆంగ్ల అక్షరాలు", "Translated from the English modules (under review)": "ఆంగ్ల మాడ్యూళ్ల నుండి అనువాదం (సమీక్షలో)", "chapters": "అధ్యాయాలు", "translated": "అనువదించబడినవి", "questions answered": "ప్రశ్నలకు సమాధానాలు", "translated from English": "ఆంగ్లం నుండి అనువదించబడినవి"}};
+function U(t){var m=UI[lang];return (m&&m[t])||t;}
+function setTitle(t){t=U(t);$('#title').textContent=t;}
 function render(r,o){
   closeMenus(); $('#returnPill').classList.add('hidden');
   $('#progressFill').style.width='0';
@@ -206,17 +208,17 @@ V.home=function(){
   var last=ld('last.'+lang,null);
   if(d&&last&&d.chById[last.ch]){
     var ch=d.chById[last.ch];
-    h+='<div class="card" data-go="cont"><div class="muted">CONTINUE READING</div><b>'+esc(chLabel(ch))+'</b><div class="pbar"><i style="width:'+(last.pct||0)+'%"></i></div></div>';
+    h+='<div class="card" data-go="cont"><div class="muted">'+U('CONTINUE READING')+'</div><b>'+esc(chLabel(ch))+'</b><div class="pbar"><i style="width:'+(last.pct||0)+'%"></i></div></div>';
   }
   var pool=d?d.m.bold.filter(function(b){return !/^(week|day|read|round|practice|subcue|sub cue|main cue)/i.test(b.t.trim())&&b.t.length<700;}):[];
   if(pool.length){
     var day=Math.floor(Date.now()/864e5); var q=pool[day % pool.length];
-    h+='<div class="card"><div class="muted">THOUGHT OF THE DAY</div><div class="tod">'+esc(q.t)+'</div>'+
-      '<div class="qa"><button class="chip" data-open="'+q.m+'">Read in context</button><button class="chip" data-share="'+encodeURIComponent(q.t)+'">Share</button></div></div>';
+    h+='<div class="card"><div class="muted">'+U('THOUGHT OF THE DAY')+'</div><div class="tod">'+esc(q.t)+'</div>'+
+      '<div class="qa"><button class="chip" data-open="'+q.m+'">'+U('Read in context')+'</button><button class="chip" data-share="'+encodeURIComponent(q.t)+'">'+U('Share')+'</button></div></div>';
   }
-  h+='<h2>Read</h2><div class="tiles">';
-  var trb=D('tr'); var tiles=[['modules','📖','Modules',d?d.m.chapters.length+' chapters'+(trb?' + '+trb.m.chapters.length+' translated':''):trb?trb.m.chapters.length+' translated from English':'Coming soon'],
-    ['qa','❓','Q & A',SRC[lang].qa?SRC[lang].qa.items.filter(function(i){return i.qn;}).length+' questions answered':'Awaiting export'],
+  h+='<h2>'+U('Read')+'</h2><div class="tiles">';
+  var trb=D('tr'); var tiles=[['modules','📖','Modules',d?d.m.chapters.length+' '+U('chapters')+(trb?' + '+trb.m.chapters.length+' '+U('translated'):''):trb?trb.m.chapters.length+' '+U('translated from English'):U('Coming soon')],
+    ['qa','❓','Q & A',SRC[lang].qa?SRC[lang].qa.items.filter(function(i){return i.qn;}).length+' '+U('questions answered'):U('Awaiting export')],
     ['golden','🌟','Golden Commandments','Golden Quotes of Śrīla Prabhupāda'],
     ['diamond','💎','Diamond Commandments','Diamond Quotes of Śrīla Prabhupāda'],
     ['cue','🧰','Tool-Kit &amp; Cue Cards','Soulful Japa! Tool-Kit · 16 malas'],
@@ -225,7 +227,7 @@ V.home=function(){
     ['stats','📊','Statistics','The numbers'],
     ['japa','📿','Japa Counter','16 rounds'],
     ['bookmarks','🔖','Bookmarks','Highlights & notes']];
-  tiles.forEach(function(t){h+='<div class="tile" data-go="'+t[0]+'"><div class="ic">'+t[1]+'</div><b>'+t[2]+'</b><span>'+t[3]+'</span></div>';});
+  tiles.forEach(function(t){h+='<div class="tile" data-go="'+t[0]+'"><div class="ic">'+t[1]+'</div><b>'+U(t[2].replace(/&amp;/g,'&'))+'</b><span>'+U(t[3])+'</span></div>';});
   h+='</div>';
   view.innerHTML=h;
 };
@@ -248,7 +250,7 @@ V.modules=function(){
     h+='<div class="row" data-b="'+bk+'" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+
       '<div class="sub">'+ch.msgs.length+' post'+(ch.msgs.length>1?'s':'')+(p?' · '+p+'% read':'')+'</div>'+(p?'<div class="pbar"><i style="width:'+p+'%"></i></div>':'')+'</div></div>';
   });
-  if(bk==='m'&&T){ h+='<h2>Translated from the English modules (under review)</h2>';
+  if(bk==='m'&&T){ h+='<h2>'+U('Translated from the English modules (under review)')+'</h2>';
     T.m.chapters.forEach(function(ch){ h+='<div class="row" data-b="tr" data-ch="'+ch.id+'" data-f="'+esc(fold((ch.no||'')+' '+ch.title))+'"><div class="n">'+esc(ch.no||'•')+'</div><div class="t">'+esc(ch.title)+'<div class="sub">Translated from English</div></div></div>';}); }
   if(bk==='tr') h='<div class="card muted">These modules are translated from the English originals and are under review. More modules are added regularly. Scripture verses and their translations are kept as published in English.</div>'+h;
   h+='</div>';
@@ -301,7 +303,7 @@ V.ch=function(a,o){
   setTitle(b==='tk'?ch.title:(ch.no?(MW()+' '+ch.no):ch.title));
   var h='<div class="reader" data-b="'+b+'"><h2 style="text-transform:none;letter-spacing:0;color:var(--gold);font-size:13px">'+esc(ch.group||'')+'</h2>';
   h+='<div style="font-family:SJ Sans,sans-serif;font-size:21px;font-weight:800;margin:0 2px 8px">'+esc(b==='tk'?ch.title:chLabel(ch))+'</div>';
-  if(b==='tr') h+='<div class="card" style="font-family:SJ Sans,sans-serif;font-size:13px">🌐 Translated from English — under review. <button class="chip" data-showen="1">'+(ld('showEn',false)?'Hide English':'Show English too')+'</button>'+((lang==='ta'||lang==='te')?' <button class="chip" data-latin="1">'+(ld('latin.'+lang,false)?'Native script':'English letters')+'</button>':'')+'</div>';
+  if(b==='tr') h+='<div class="card" style="font-family:SJ Sans,sans-serif;font-size:13px">🌐 '+U('Translated from English — under review.')+' <button class="chip" data-showen="1">'+(ld('showEn',false)?U('Hide English'):U('Show English too'))+'</button>'+((lang==='ta'||lang==='te')?' <button class="chip" data-latin="1">'+(ld('latin.'+lang,false)?U('Native script'):U('English letters'))+'</button>':'')+'</div>';
   ch.msgs.forEach(function(id){var mm=d.m.msgs[id]; h+=msgHTML(id,mm,a.term,b==='tk'?'tk':b==='tr'?'tr':''); if(b==='tr'&&mm.tr&&ld('showEn',false)) h+='<div class="msg" style="opacity:.7;font-size:.9em"><div class="meta"><span>English original</span></div><div class="txt">'+mm.en+'</div></div>';});
   h+='</div><div class="navbtns">';
   var pv=d.m.chapters[ch.i-1], nx=d.m.chapters[ch.i+1];
@@ -388,7 +390,7 @@ function quoteList(kind,title,intro){
   var d=D(), h='<p class="muted">'+intro+'</p>';
   d.m.quotes.filter(function(q){return q.kind===kind;}).forEach(function(q){
     h+='<div class="card"><div class="qh">'+kind+' Quote '+q.n+'</div><div class="quote">'+esc(q.t)+'</div>'+
-      '<div class="qa"><button class="chip" data-open="'+q.m+'">Read in context</button><button class="chip" data-copy="'+encodeURIComponent(kind+' Quote '+q.n+'\n'+q.t)+'">Copy</button><button class="chip" data-share="'+encodeURIComponent(kind+' Quote '+q.n+'\n'+q.t)+'">Share</button></div></div>';
+      '<div class="qa"><button class="chip" data-open="'+q.m+'">'+U('Read in context')+'</button><button class="chip" data-copy="'+encodeURIComponent(kind+' Quote '+q.n+'\n'+q.t)+'">Copy</button><button class="chip" data-share="'+encodeURIComponent(kind+' Quote '+q.n+'\n'+q.t)+'">'+U('Share')+'</button></div></div>';
   });
   view.innerHTML=h;
 }
@@ -402,14 +404,14 @@ V.krishna=function(){
   Object.keys(by).sort(function(a,b){var x=a.slice(4).split('.').map(parseFloat),y=b.slice(4).split('.').map(parseFloat);return x[0]-y[0]||x[1]-y[1];}).forEach(function(r){
     h+='<h2>'+esc(r)+'</h2>';
     by[r].forEach(function(k){var c=chapterFor(k.m);
-      h+='<div class="card"><div class="muted">'+esc(c?chLabel(c.ch):'')+'</div><div class="quote" style="font-size:15px">'+esc(k.t.length>900?k.t.slice(0,900)+'…':k.t)+'</div><div class="qa"><button class="chip" data-open="'+k.m+'">Read in context</button></div></div>';});
+      h+='<div class="card"><div class="muted">'+esc(c?chLabel(c.ch):'')+'</div><div class="quote" style="font-size:15px">'+esc(k.t.length>900?k.t.slice(0,900)+'…':k.t)+'</div><div class="qa"><button class="chip" data-open="'+k.m+'">'+U('Read in context')+'</button></div></div>';});
   });
   view.innerHTML=h;
 };
 V.quotes=function(){
   setTitle('Quotes'); if(needData()) return;
   var d=D(), h='<p class="muted">Passages emphasised in bold in the modules.</p>';
-  d.m.bold.forEach(function(q){h+='<div class="card"><div class="quote" style="font-size:15px">'+esc(q.t)+'</div><div class="qa"><button class="chip" data-open="'+q.m+'">Read in context</button><button class="chip" data-share="'+encodeURIComponent(q.t)+'">Share</button></div></div>';});
+  d.m.bold.forEach(function(q){h+='<div class="card"><div class="quote" style="font-size:15px">'+esc(q.t)+'</div><div class="qa"><button class="chip" data-open="'+q.m+'">'+U('Read in context')+'</button><button class="chip" data-share="'+encodeURIComponent(q.t)+'">'+U('Share')+'</button></div></div>';});
   view.innerHTML=h;
 };
 V.cue=function(){
@@ -548,7 +550,7 @@ function closeMenus(){$('#menu').classList.add('hidden');}
 $('#btnMenu').onclick=function(e){
   e.stopPropagation(); var m=$('#menu');
   if(!m.classList.contains('hidden')){closeMenus();return;}
-  m.innerHTML=[['theme', theme==='dark'?'☀️  Light mode':'🌙  Dark mode'],['settings','Aa  Text size & theme'],['search','🔍  Search'],['modules','📖  Module index'],['bookmarks','🔖  Bookmarks & notes'],['stats','📊  Statistics'],['shareapp','📤  Share app'],['about','ℹ️  About & credits']]
+  m.innerHTML=[['theme', theme==='dark'?'☀️  '+U('Light mode'):'🌙  '+U('Dark mode')],['settings','Aa  '+U('Text size & theme')],['search','🔍  '+U('Search')],['modules','📖  '+U('Module index')],['bookmarks','🔖  '+U('Bookmarks & notes')],['stats','📊  '+U('Statistics')],['shareapp','📤  '+U('Share app')],['about','ℹ️  '+U('About & credits')]]
     .map(function(i){return '<button data-mi="'+i[0]+'">'+i[1]+'</button>';}).join('');
   m.classList.remove('hidden');
 };
