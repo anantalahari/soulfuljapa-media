@@ -108,6 +108,7 @@ function render(r,o){
   $('#progressFill').style.width='0';
   $('#btnBack').style.visibility = r.v==='home'?'hidden':'visible';
   $('#btnRead').style.display = (r.v==='ch'||r.v==='qitem')?'':'none';
+  ttsHint(r.v==='ch'||r.v==='qitem');
   if(TT.on && !TT.autoNav) ttsStop();
   var f=V[r.v]||V.home; f(r.a||{},o);
   if(o.restore!=null){requestAnimationFrame(function(){window.scrollTo(0,o.restore);});}
@@ -137,6 +138,19 @@ var LAT=(function(){
 function latinize(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode()))n.nodeValue=LAT(n.nodeValue);}
 
 // ---------- read aloud ----------
+
+var HINT_TX={en:'Tap 🔊 to listen to this',kn:'ಕೇಳಲು 🔊 ಒತ್ತಿ',hi:'सुनने के लिए 🔊 दबाएँ',ta:'கேட்க 🔊 அழுத்தவும்',te:'వినడానికి 🔊 నొక్కండి',ml:'കേൾക്കാൻ 🔊 അമർത്തുക'};
+function ttsUsed(){ sv('ttsUsed',true); var b=$('#btnRead'); b.classList.remove('pulse'); var h=document.getElementById('ttshint'); if(h) h.remove(); }
+function ttsHint(show){
+  var b=$('#btnRead'), h=document.getElementById('ttshint');
+  if(!show||ld('ttsUsed',false)){ b.classList.remove('pulse'); if(h) h.remove(); return; }
+  b.classList.add('pulse');
+  if(!h){ h=document.createElement('div'); h.id='ttshint'; document.body.appendChild(h);
+    h.onclick=function(){ b.click(); }; }
+  h.textContent=HINT_TX[lang]||HINT_TX.en;
+  var r=b.getBoundingClientRect(); h.style.top=(r.bottom+10)+'px'; h.style.right=Math.max(8,innerWidth-r.right-6)+'px';
+  clearTimeout(ttsHint.t); h.classList.remove('gone'); ttsHint.t=setTimeout(function(){h.classList.add('gone');},7000);
+}
 var TT={on:false,q:[],i:0,rate:ld('ttsRate',1),uid:0};
 function ttsLang(){return {kn:'kn-IN',hi:'hi-IN',ta:'ta-IN',te:'te-IN',ml:'ml-IN'}[lang]||'en-IN';}
 function chunks(t){
@@ -574,7 +588,7 @@ $('#btnMenu').onclick=function(e){
 };
 $('#btnSearch').onclick=function(){go({v:'search',a:{}});};
 $('#btnBack').onclick=function(){back();};
-$('#btnRead').onclick=function(){ if(TT.on) ttsStop(); else ttsStart(); };
+$('#btnRead').onclick=function(){ ttsUsed(); if(TT.on) ttsStop(); else ttsStart(); };
 $('#returnPill').onclick=function(){back();};
 
 function sheet(id,ns){
@@ -594,7 +608,7 @@ function sheet(id,ns){
     var txt=plain(m.h||'').trim(); var ch=ns==='qa'?null:chapterFor(id,ns==='tk'?'tk':ns==='tr'?'tr':'m'); if(ns==='qa'&&m.qn) txt='Soulful Japa Q&A · Question '+m.qn+'\n\n'+txt;
     if(act==='bm'||act==='hl'){var k=act+'.'+lang+ns, arr=ld(k,[]), i=arr.indexOf(+id); if(i>=0)arr.splice(i,1);else arr.push(+id); sv(k,arr); toast(i>=0?'Removed':(act==='bm'?'Bookmarked':'Highlighted'));}
     if(act==='note'){var n=prompt('Note for this post',notes[id]||''); if(n!==null){if(n.trim())notes[id]=n.trim();else delete notes[id]; sv('notes.'+lang+ns,notes);}}
-    if(act==='read'){ s.classList.add('hidden'); ttsStart(document.getElementById('m'+id)); return; }
+    if(act==='read'){ ttsUsed(); s.classList.add('hidden'); ttsStart(document.getElementById('m'+id)); return; }
     if(act==='copy') copy(txt);
     if(act==='share') share((ch?chLabel(ch.ch)+'\n\n':'')+txt+CREDIT);
     s.classList.add('hidden');

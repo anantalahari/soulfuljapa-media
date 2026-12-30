@@ -99,11 +99,13 @@ body.dark .logo .s{box-shadow:0 0 0 3px var(--gold)}
 .cc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .cc span{display:block;font-size:12px;padding:5px 8px;color:var(--mut)}
 
-#bar{padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}
-#progress{top:calc(56px + env(safe-area-inset-top))}
-main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-
 .msg.reading{background:var(--hl);border-radius:8px}
 #ttsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:4px;background:var(--acc);color:var(--accfg);padding:6px 10px;border-radius:28px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:13px}
 #ttsbar button{background:none;border:0;color:inherit;font-size:20px;min-width:38px;height:38px;border-radius:19px}
 #ttsbar span{padding:0 4px;opacity:.85;white-space:nowrap}
+
+#btnRead.pulse{position:relative;background:#ffb020;color:#5a1a00;border-radius:50%;animation:sjpulse 1.6s ease-out infinite}
+@keyframes sjpulse{0%{box-shadow:0 0 0 0 rgba(255,176,32,.9)}70%{box-shadow:0 0 0 14px rgba(255,153,51,0)}100%{box-shadow:0 0 0 0 rgba(255,153,51,0)}}
+#ttshint{position:fixed;z-index:40;background:#ffb020;color:#5a1a00;padding:8px 14px;border-radius:14px;font-size:15px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;transition:opacity .4s}
+#ttshint::before{content:'';position:absolute;top:-7px;right:14px;border:7px solid transparent;border-top:0;border-bottom-color:#ffb020}
+#ttshint.gone{opacity:0;pointer-events:none}
