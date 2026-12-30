@@ -215,7 +215,7 @@ V.home=function(){
   setTitle('SOULFUL JAPA');
   var d=D(); var h='';
   h+='<div class="logo"><div class="s">SOULFUL</div><div class="j">JAPA</div></div>';
-  h+='<div class="center muted">Soulful Japa · Modules &amp; Q&amp;A from Telegram</div>';
+  h+='<div class="center muted">Soulful Japa · Modules and Q&amp;A from Telegram groups</div>';
   h+='<div class="card center" style="padding:10px 12px"><div style="font-size:12px" class="muted">WITH GRATITUDE TO</div><b>His Grace Sri Madhu Pandit Dasa</b>'+
      '<div class="muted" style="font-size:12px;line-height:1.5;margin-top:4px">Chairman and Mentor, Global Hare Krishna Movement<br>President, ISKCON Bangalore<br>Chairman, The Akshaya Patra Foundation<br>Chairman, Vrindavan Chandrodaya Mandir</div></div>';
   h+='<div class="card spl"><img src="prabhupada.jpg" alt="" onerror="this.style.display=\'none\'"><div><div class="muted" style="font-size:12px">ALL GLORIES TO</div><b>His Divine Grace A. C. Bhaktivedanta Swami Śrīla Prabhupāda</b><div class="muted" style="font-size:12px;margin-top:4px">Founder-Ācārya of the International Society for Krishna Consciousness</div></div></div>';
