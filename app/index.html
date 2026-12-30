@@ -40,6 +40,6 @@
 <script>window.SJ_MEDIA_BASE="../";</script>
 <script src="data-extra.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(r){r.update();});var hc=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hc&&!window._rl){window._rl=1;location.reload();}});}</script>
 </body>
 </html>
