@@ -107,6 +107,7 @@ function render(r,o){
   closeMenus(); $('#returnPill').classList.add('hidden');
   $('#progressFill').style.width='0';
   $('#btnBack').style.visibility = r.v==='home'?'hidden':'visible';
+  $('#bar').classList.toggle('hero', r.v==='home');
   $('#btnRead').style.display = (r.v==='ch'||r.v==='qitem')?'':'none';
   ttsHint(r.v==='ch'||r.v==='qitem');
   if(TT.on && !TT.autoNav) ttsStop();
@@ -211,7 +212,7 @@ function ttsCmd(c){
 var V={};
 
 V.home=function(){
-  setTitle('Soulful Japa T');
+  setTitle('SOULFUL JAPA');
   var d=D(); var h='';
   h+='<div class="logo"><div class="s">SOULFUL</div><div class="j">JAPA</div></div>';
   h+='<div class="center muted">Soulful Japa T · Modules &amp; Q&amp;A from Telegram</div>';
